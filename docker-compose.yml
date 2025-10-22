@@ -1,0 +1,28 @@
+services:
+  db:
+    image: postgres:18
+    container_name: pokedex_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: pokedex_pass
+      POSTGRES_DB: pokedex
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+  # web:
+  #   image: php:8.2-cli
+  #   container_name: pokedex_web
+  #   working_dir: /var/www
+  #   volumes:
+  #     - ./backend:/var/www
+  #   command: php -S 0.0.0.0:8000 -t public
+  #   ports:
+  #     - "8000:8000"
+  #   depends_on:
+  #     - db
+
+volumes:
+  db_data:
